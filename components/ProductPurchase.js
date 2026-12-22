@@ -13,11 +13,7 @@ import { LICENSE_BANNER_COPY, SUPPORT_EMAIL, licenseBannerFromSearch } from "../
 import { getProduct } from "../lib/products";
 import p from "../styles/Product.module.css";
 
-export const PUBLIC_FLAGS = {
-  cipher: { enabled: process.env.NEXT_PUBLIC_CIPHER_PURCHASE_ENABLED, label: process.env.NEXT_PUBLIC_PRICE_LABEL_CIPHER },
-  "cipher-bot": { enabled: process.env.NEXT_PUBLIC_CIPHER_BOT_PURCHASE_ENABLED, label: process.env.NEXT_PUBLIC_PRICE_LABEL_CIPHER_BOT },
-  "cipher-studio": { enabled: process.env.NEXT_PUBLIC_CIPHER_STUDIO_PURCHASE_ENABLED, label: process.env.NEXT_PUBLIC_PRICE_LABEL_CIPHER_STUDIO },
-};
+export const PUBLIC_FLAGS = {};
 const ONLINE = Boolean(process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY);
 
 export default function ProductPurchase({ id }) {

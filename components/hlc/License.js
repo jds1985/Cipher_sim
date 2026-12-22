@@ -59,7 +59,7 @@ export default function License() {
         Enterprise Fleet Deployment
       </h2>
       <p className="hx-price" data-testid="license-price">
-        <span className="hx-price-num">$499</span> / asset / year
+        <span className="hx-price-num">$65</span> / asset / year
       </p>
 
       {/* The live region is always in the page so screen readers announce the text when it is filled in. */}

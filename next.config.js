@@ -14,12 +14,20 @@ const nextConfig = {
       { source: "/success.html", destination: "/", permanent: true },
       { source: "/launch.html", destination: "/", permanent: true },
       { source: "/terms.html", destination: "/", permanent: true },
-      // The old name of Cipher Studio: keep any old links working (permanent).
-      { source: "/forge", destination: "/cipher-studio", permanent: true },
-      { source: "/forge/:path*", destination: "/cipher-studio", permanent: true },
-      { source: "/cipher-forge", destination: "/cipher-studio", permanent: true },
-      { source: "/cipher-forge/:path*", destination: "/cipher-studio", permanent: true },
-      { source: "/cipherforge", destination: "/cipher-studio", permanent: true },
+      // Retired product pages: keep old links from breaking (permanent redirects to the home page).
+      { source: "/cipher", destination: "/", permanent: true },
+      { source: "/cipher/:path*", destination: "/", permanent: true },
+      { source: "/cipher-bot", destination: "/", permanent: true },
+      { source: "/cipher-bot/:path*", destination: "/", permanent: true },
+      { source: "/cipher-studio", destination: "/", permanent: true },
+      { source: "/cipher-studio/:path*", destination: "/", permanent: true },
+      { source: "/cipher-concierge", destination: "/", permanent: true },
+      { source: "/cipher-concierge/:path*", destination: "/", permanent: true },
+      { source: "/forge", destination: "/", permanent: true },
+      { source: "/forge/:path*", destination: "/", permanent: true },
+      { source: "/cipher-forge", destination: "/", permanent: true },
+      { source: "/cipher-forge/:path*", destination: "/", permanent: true },
+      { source: "/cipherforge", destination: "/", permanent: true },
     ];
   },
 

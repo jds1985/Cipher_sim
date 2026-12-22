@@ -40,7 +40,7 @@ function checkoutWith(env = ENV) {
   return { handler, calls };
 }
 
-test("checkout: valid POST builds a $499/yr subscription session with adjustable quantity 1-50", async () => {
+test("checkout: valid POST builds a $65/yr subscription session with adjustable quantity 1-50", async () => {
   const { handler, calls } = checkoutWith();
   const res = new FakeRes();
   await handler(jsonReq({ body: {}, headers: { origin: "https://ciphercts.com" } }), res);
@@ -49,7 +49,7 @@ test("checkout: valid POST builds a $499/yr subscription session with adjustable
   const p = calls[0];
   assert.equal(p.mode, "subscription");
   const li = p.line_items[0];
-  assert.equal(li.price_data.unit_amount, 49900);
+  assert.equal(li.price_data.unit_amount, 6500);
   assert.equal(li.price_data.currency, "usd");
   assert.equal(li.price_data.recurring.interval, "year");
   assert.equal(li.price_data.product_data.name, "HLC Commercial Production License");

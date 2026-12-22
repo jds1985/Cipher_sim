@@ -65,7 +65,7 @@ test("License card: Purchase button only exists behind NEXT_PUBLIC_HLC_PURCHASE_
   assert.match(src, /Commercial licenses open soon\. Questions:/);
   assert.match(src, /if \(!ENABLED \|\| !ONLINE/); // the click handler is also guarded
   // unchanged parts of the card
-  for (const keep of ['data-testid="license-price"', "$499", "commercial-terms-link", "licenseBannerFromSearch", 'role="status"', "More than 50 assets|more than 50 assets"]) {
+  for (const keep of ['data-testid="license-price"', "$65", "commercial-terms-link", "licenseBannerFromSearch", 'role="status"', "More than 50 assets|more than 50 assets"]) {
     assert.match(src, new RegExp(keep.replace(/[$]/g, "\\$")), keep);
   }
   const css = read("styles/Hlc.module.css");

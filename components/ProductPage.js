@@ -3,7 +3,7 @@
 // Props: product (from lib/products.js); optional slots: `purchase` (a pricing / Stripe card) and `download` (a download card).
 import Head from "next/head";
 import { spaceGrotesk } from "../lib/fonts/spaceGrotesk";
-import Logo from "./Logo";
+import SiteNav from "./SiteNav";
 import ProductIcon, { ProductLogo } from "./ProductIcon";
 import { CONTACT, SITE, STATUS, products, productHref } from "../lib/products";
 import p from "../styles/Product.module.css";
@@ -37,15 +37,7 @@ export default function ProductPage({ product, purchase = null, download = null,
 
       <div className={`${p.page} ${font.className}`}>
         <a className={p.skip} href="#main">Skip to the content</a>
-        <header className={p.header}>
-          <nav className={p.nav} aria-label="Main">
-            <a href="/" className={p.brand} aria-label="Cipher CTS home"><Logo size={40} /></a>
-            <ul className={p.navLinks}>
-              <li><a href="/#products">All products</a></li>
-              <li><a href="/hlc">HLC</a></li>
-            </ul>
-          </nav>
-        </header>
+        <SiteNav current={`/${product.slug}`} logoSize={40} />
 
         <main id="main" className={p.main} tabIndex={-1}>
           <nav aria-label="Breadcrumb" className={p.crumbs}>
@@ -96,6 +88,19 @@ export default function ProductPage({ product, purchase = null, download = null,
             </ul>
           </section>
 
+          {product.demo && (
+            <section className={p.note} aria-labelledby="demo-h" data-testid="demo-note">
+              <h2 id="demo-h">Interactive demo</h2>
+              <p>{product.demo.note}</p>
+              <p className={p.demoLink}>
+                <a href={product.demo.href} target="_blank" rel="noopener noreferrer" data-testid="demo-cta">
+                  {product.demo.label}<span aria-hidden="true"> →</span>
+                  <span className={p.srOnly}> (opens in a new tab)</span>
+                </a>
+              </p>
+            </section>
+          )}
+
           {product.statusNote && (
             <section className={p.note} aria-labelledby="status-h" data-testid="status-note">
               <h2 id="status-h">Status</h2>
@@ -124,7 +129,8 @@ export default function ProductPage({ product, purchase = null, download = null,
         </main>
 
         <footer className={p.footer}>
-          <p data-testid="footer-copyright">© 2026 Cipher CTS. All Rights Reserved.</p>
+          <p data-testid="footer-copyright">© 2026 Cipher CTS LLC. All Rights Reserved.</p>
+          <p>Local-first. Zero data extraction.</p>
           <p><a href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
         </footer>
       </div>

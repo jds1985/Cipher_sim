@@ -26,6 +26,7 @@
 .badge_available { color: #9dff3a; background: #0d1a05; }
 .badge_development { color: #ffd54a; background: #1c1604; }
 .badge_soon { color: #d7e0ee; background: #131a26; }
+.badge_launch { color: #ffd54a; background: #1c1604; }
 .lead { font-size: 22px; line-height: 1.5; margin: 22px 0 8px; color: #f4f7fb; }
 .tagline { margin: 0 0 22px; color: #c7d2e4; font-weight: 600; }
 .ctas { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -43,6 +44,8 @@
 .point p { margin: 0; color: #e0e8f3; }
 .note { margin-top: 36px; background: #101624; border: 2px solid #3b4c6a; border-radius: 16px; padding: 20px 22px; }
 .note p { margin: 0; max-width: 46em; }
+.demoLink { margin-top: 16px; }
+.demoLink a { font-weight: 700; font-size: 20px; }
 .slot { margin-top: 36px; }
 .others { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .otherLink { display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px; min-height: 56px; border-radius: 14px; border: 2px solid #3b4c6a; background: #0c1019; color: #f4f7fb !important; font-weight: 700; font-size: 20px; text-decoration: none; }
@@ -80,7 +83,7 @@
 .retOk .retTitle { color: #4ade80; }
 .ret a { color: #fff !important; font-weight: 700; }
 
-/* Pricing section (Cipher Concierge). Large, high contrast. */
+/* Pricing section. Large, high contrast. */
 .pricing { margin-top: 36px; background: #0c1019; border: 3px solid #7fe9ff; border-radius: 22px; padding: 26px 24px; }
 .pricing h2 { font-size: 30px; margin: 0 0 16px; line-height: 1.2; }
 .priceMain { margin: 0 0 6px; font-size: clamp(30px, 6vw, 40px); font-weight: 800; color: #fff; line-height: 1.2; }

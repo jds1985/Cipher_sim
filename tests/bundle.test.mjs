@@ -27,7 +27,9 @@ test("/hlc page copy: v3 numbers present, stale v2 numbers absent", () => {
   assert.ok(!license.includes("Priority support"));
   const evalLicense = read("content/hlc/HLC_EVALUATION_LICENSE.txt");
   assert.ok(!evalLicense.includes("pandas"));
-  assert.ok(read("pages/index.js").includes("73 MB Cipher model"));
+  assert.ok(read("pages/index.js").includes("HLC is ready to try"));
+  assert.ok(read("pages/index.js").includes("Cipher Dispatch launches mid-January"));
+  assert.ok(!read("pages/index.js").includes("73 MB Cipher model"));
   assert.ok(read("pages/hlc.js").includes("Estimates remaining useful life, in operating cycles, on the kind of engine data it was trained on."));
   assert.ok(read("components/hlc/ReleaseCard.js").includes("Runs on Linux with Python 3.9 or newer. Other systems are untested."));
 });

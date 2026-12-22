@@ -3,16 +3,15 @@
 import fs from "fs";
 import path from "path";
 import Head from "next/head";
-import { useState } from "react";
 import { spaceGrotesk } from "../../lib/fonts/spaceGrotesk";
 import Logo from "../../components/Logo";
+import SiteNav from "../../components/SiteNav";
 import s from "../../styles/Home.module.css";
 import h from "../../styles/Hlc.module.css";
 
 const font = spaceGrotesk;
 const SITE = "https://ciphercts.com";
 const EMAIL = "team@ciphercts.com";
-const links = [["Products", "/#products"], ["Technology", "/#technology"], ["Privacy", "/#privacy"], ["About", "/#about"]];
 
 // The terms live in one plain-text file (content/hlc/HLC_COMMERCIAL_TERMS.txt). They are NOT part of the free zip.
 // One line = one paragraph. "N. Title" starts a section, "(a) ..." lines are list items.
@@ -38,7 +37,6 @@ function Linkify({ text }) {
 }
 
 export default function HlcCommercialTerms({ title, version, blocks }) {
-  const [open, setOpen] = useState(false);
   const pageTitle = "Cipher CTS Commercial License Terms | HLC Edge Engine";
   const desc = "The Cipher CTS Commercial License Terms for the HLC Edge Engine: a per-asset annual license for production and fleet use.";
   return (
@@ -58,19 +56,7 @@ export default function HlcCommercialTerms({ title, version, blocks }) {
       <div className={`${s.page} ${font.className} ${h.solidBrand}`}>
         <div className={`${s.bg} ${h.bgDim}`} aria-hidden="true"><span className={s.orbA} /><span className={s.orbB} /><span className={s.orbC} /><span className={s.orbD} /></div>
         <a className={h.skip} href="#terms-text">Skip to the terms</a>
-        <header className={`${s.navWrap} ${h.navBig}`}>
-          <nav className={`${s.nav} ${s.glass}`} aria-label="Main">
-            <a href="/" className={s.brand} aria-label="Cipher CTS home"><Logo size={40} /></a>
-            <div className={`${s.links} ${open ? s.linksOpen : ""}`}>
-              {links.map(([l, href]) => <a key={l} href={href} onClick={() => setOpen(false)}>{l}</a>)}
-              <a href="/hlc" className={h.navCurrent} onClick={() => setOpen(false)}>HLC</a>
-              <a href="/#early-access" className={`${s.btn} ${s.btnPrimary} ${s.navCta} ${h.navCtaSolid}`} onClick={() => setOpen(false)}>Get Early Access</a>
-            </div>
-            <button className={s.burger} aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-              <span /><span /><span />
-            </button>
-          </nav>
-        </header>
+        <SiteNav current="/hlc" logoSize={40} />
 
         <main className={`${h.hlc} hx`} id="top">
           <header className="hx-hero">
@@ -102,7 +88,7 @@ export default function HlcCommercialTerms({ title, version, blocks }) {
 
         <footer className={`${s.footer} ${s.glass} ${h.siteFoot}`}>
           <Logo size={40} />
-          <span>© 2026 Cipher CTS. All Rights Reserved.</span>
+          <span>© 2026 Cipher CTS LLC. All Rights Reserved.</span>
         </footer>
       </div>
     </>
