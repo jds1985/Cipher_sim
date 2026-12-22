@@ -6,7 +6,7 @@ Nothing in the code contains a key. You add keys in Vercel only.
 
 ## How it works (the short version)
 
-1. A visitor clicks the button on `/hlc`. The site calls `POST /api/checkout`, which creates a Stripe Checkout page: **$499 per asset per year**, 1 to 50 assets, chosen by the buyer on Stripe's page. Stripe collects the email address.
+1. A visitor clicks the button on `/hlc`. The site calls `POST /api/checkout`, which creates a Stripe Checkout page: **$65 per asset per year**, 1 to 50 assets, chosen by the buyer on Stripe's page. Stripe collects the email address.
 2. Stripe takes the payment and tells us by calling `POST /api/webhook`. The site checks Stripe's signature.
 3. For a **paid** session the site emails the buyer a **signed link that works one time and expires after 72 hours**.
 4. The link opens `/api/download`. The buyer presses "Download now". The first press delivers the file. Any later use is refused.
@@ -98,5 +98,5 @@ The free download is the **Evaluation & Benchmarking Build (Personal & Non-Comme
 
 ## Launch products
 
-HLC is the only product with the paid commercial-license flow. Checkout stays **OFF** until `HLC_PURCHASE_ENABLED` and `NEXT_PUBLIC_HLC_PURCHASE_ENABLED` are both set to exactly `true` and the site is redeployed. The price stays **$499 per asset per year**.
+HLC is the only product with the paid commercial-license flow. Checkout stays **OFF** until `HLC_PURCHASE_ENABLED` and `NEXT_PUBLIC_HLC_PURCHASE_ENABLED` are both set to exactly `true` and the site is redeployed. The price is **$65 per asset per year**, fixed in code (`UNIT_AMOUNT_CENTS = 6500`). HLC checkout does not read a Stripe Price ID.
 Cipher Dispatch is a hosted after-hours triage service launching mid-January. It is **not** sellable, has no checkout, and shows no price. The shared list lives in `lib/products.js` (`sellable: true`).

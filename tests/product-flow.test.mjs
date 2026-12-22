@@ -81,7 +81,7 @@ test("checkout: HLC is unchanged and still closed by default", async () => {
   assert.equal(res.statusCode, 200);
   const p = open.created[0];
   assert.equal(p.mode, "subscription");
-  assert.equal(p.line_items[0].price_data.unit_amount, 49900);
+  assert.equal(p.line_items[0].price_data.unit_amount, 6500);
   assert.deepEqual(p.metadata, { product: "hlc-commercial" });
   assert.ok(p.success_url.startsWith("https://ciphercts.com/hlc?license=success"));
 });
