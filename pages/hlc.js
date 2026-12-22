@@ -23,7 +23,7 @@ const SITE = "https://ciphercts.com";
 const POLL_MS = 10_000;
 
 // Same links as the home page, but as absolute paths because we are not on "/".
-const links = [["Products", "/#products"], ["Technology", "/#technology"], ["Privacy", "/#privacy"], ["About", "/#about"]];
+const links = [["Products", "/#products"], ["Dispatch", "/cipher-dispatch"], ["Systems", "/#systems"], ["Privacy", "/#privacy"], ["About", "/#about"]];
 
 export default function HlcPage() {
   const [open, setOpen] = useState(false);
@@ -186,7 +186,7 @@ export default function HlcPage() {
 
         <footer className={`${s.footer} ${s.glass} ${h.siteFoot}`}>
           <Logo size={40} />
-          <span>© 2026 Cipher CTS. All Rights Reserved.</span>
+          <span>© 2026 Cipher CTS LLC. All Rights Reserved.</span>
         </footer>
       </div>
     </>

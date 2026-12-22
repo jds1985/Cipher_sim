@@ -12,7 +12,7 @@ import h from "../../styles/Hlc.module.css";
 const font = spaceGrotesk;
 const SITE = "https://ciphercts.com";
 const EMAIL = "team@ciphercts.com";
-const links = [["Products", "/#products"], ["Technology", "/#technology"], ["Privacy", "/#privacy"], ["About", "/#about"]];
+const links = [["Products", "/#products"], ["Dispatch", "/cipher-dispatch"], ["Systems", "/#systems"], ["Privacy", "/#privacy"], ["About", "/#about"]];
 
 // The terms live in one plain-text file (content/hlc/HLC_COMMERCIAL_TERMS.txt). They are NOT part of the free zip.
 // One line = one paragraph. "N. Title" starts a section, "(a) ..." lines are list items.
@@ -102,7 +102,7 @@ export default function HlcCommercialTerms({ title, version, blocks }) {
 
         <footer className={`${s.footer} ${s.glass} ${h.siteFoot}`}>
           <Logo size={40} />
-          <span>© 2026 Cipher CTS. All Rights Reserved.</span>
+          <span>© 2026 Cipher CTS LLC. All Rights Reserved.</span>
         </footer>
       </div>
     </>

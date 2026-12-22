@@ -12,7 +12,7 @@ import h from "../../styles/Hlc.module.css";
 const font = spaceGrotesk;
 const SITE = "https://ciphercts.com";
 const EMAIL = "team@ciphercts.com";
-const links = [["Products", "/#products"], ["Technology", "/#technology"], ["Privacy", "/#privacy"], ["About", "/#about"]];
+const links = [["Products", "/#products"], ["Dispatch", "/cipher-dispatch"], ["Systems", "/#systems"], ["Privacy", "/#privacy"], ["About", "/#about"]];
 
 // The license text shown on this page lives in content/hlc/HLC_EVALUATION_LICENSE.txt.
 // The downloadable zip ships its own LICENSE. Do not rebuild the zip from this file.
@@ -103,7 +103,7 @@ export default function HlcLicense({ title, version, blocks }) {
 
         <footer className={`${s.footer} ${s.glass} ${h.siteFoot}`}>
           <Logo size={40} />
-          <span>© 2026 Cipher CTS. All Rights Reserved.</span>
+          <span>© 2026 Cipher CTS LLC. All Rights Reserved.</span>
         </footer>
       </div>
     </>

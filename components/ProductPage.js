@@ -43,6 +43,7 @@ export default function ProductPage({ product, purchase = null, download = null,
             <ul className={p.navLinks}>
               <li><a href="/#products">All products</a></li>
               <li><a href="/hlc">HLC</a></li>
+              <li><a href="/cipher-dispatch">Cipher Dispatch</a></li>
             </ul>
           </nav>
         </header>
@@ -96,6 +97,19 @@ export default function ProductPage({ product, purchase = null, download = null,
             </ul>
           </section>
 
+          {product.demo && (
+            <section className={p.note} aria-labelledby="demo-h" data-testid="demo-note">
+              <h2 id="demo-h">Interactive demo</h2>
+              <p>{product.demo.note}</p>
+              <p className={p.demoLink}>
+                <a href={product.demo.href} target="_blank" rel="noopener noreferrer" data-testid="demo-cta">
+                  {product.demo.label}<span aria-hidden="true"> →</span>
+                  <span className={p.srOnly}> (opens in a new tab)</span>
+                </a>
+              </p>
+            </section>
+          )}
+
           {product.statusNote && (
             <section className={p.note} aria-labelledby="status-h" data-testid="status-note">
               <h2 id="status-h">Status</h2>
@@ -124,7 +138,8 @@ export default function ProductPage({ product, purchase = null, download = null,
         </main>
 
         <footer className={p.footer}>
-          <p data-testid="footer-copyright">© 2026 Cipher CTS. All Rights Reserved.</p>
+          <p data-testid="footer-copyright">© 2026 Cipher CTS LLC. All Rights Reserved.</p>
+          <p>Local-first. Zero data extraction.</p>
           <p><a href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
         </footer>
       </div>
