@@ -3,16 +3,15 @@
 import fs from "fs";
 import path from "path";
 import Head from "next/head";
-import { useState } from "react";
 import { spaceGrotesk } from "../../lib/fonts/spaceGrotesk";
 import Logo from "../../components/Logo";
+import SiteNav from "../../components/SiteNav";
 import s from "../../styles/Home.module.css";
 import h from "../../styles/Hlc.module.css";
 
 const font = spaceGrotesk;
 const SITE = "https://ciphercts.com";
 const EMAIL = "team@ciphercts.com";
-const links = [["Products", "/#products"], ["Dispatch", "/cipher-dispatch"], ["Systems", "/#systems"], ["Privacy", "/#privacy"], ["About", "/#about"]];
 
 // The license text shown on this page lives in content/hlc/HLC_EVALUATION_LICENSE.txt.
 // The downloadable zip ships its own LICENSE. Do not rebuild the zip from this file.
@@ -39,7 +38,6 @@ function Linkify({ text }) {
 }
 
 export default function HlcLicense({ title, version, blocks }) {
-  const [open, setOpen] = useState(false);
   const pageTitle = "HLC Edge Engine Evaluation License | Cipher CTS";
   const desc = "The Cipher CTS Proprietary Evaluation License for the HLC Edge Engine Evaluation & Benchmarking Build. Personal, non-commercial use only; commercial use needs a paid license.";
   return (
@@ -59,19 +57,7 @@ export default function HlcLicense({ title, version, blocks }) {
       <div className={`${s.page} ${font.className} ${h.solidBrand}`}>
         <div className={`${s.bg} ${h.bgDim}`} aria-hidden="true"><span className={s.orbA} /><span className={s.orbB} /><span className={s.orbC} /><span className={s.orbD} /></div>
         <a className={h.skip} href="#license-text">Skip to the license text</a>
-        <header className={`${s.navWrap} ${h.navBig}`}>
-          <nav className={`${s.nav} ${s.glass}`} aria-label="Main">
-            <a href="/" className={s.brand} aria-label="Cipher CTS home"><Logo size={40} /></a>
-            <div className={`${s.links} ${open ? s.linksOpen : ""}`}>
-              {links.map(([l, href]) => <a key={l} href={href} onClick={() => setOpen(false)}>{l}</a>)}
-              <a href="/hlc" className={h.navCurrent} onClick={() => setOpen(false)}>HLC</a>
-              <a href="/#early-access" className={`${s.btn} ${s.btnPrimary} ${s.navCta} ${h.navCtaSolid}`} onClick={() => setOpen(false)}>Get Early Access</a>
-            </div>
-            <button className={s.burger} aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-              <span /><span /><span />
-            </button>
-          </nav>
-        </header>
+        <SiteNav current="/hlc" logoSize={40} />
 
         <main className={`${h.hlc} hx`} id="top">
           <header className="hx-hero">

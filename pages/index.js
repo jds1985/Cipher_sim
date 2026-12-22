@@ -3,6 +3,7 @@ import { useState } from "react";
 import { spaceGrotesk } from "../lib/fonts/spaceGrotesk";
 import Logo from "../components/Logo";
 import ProductIcon from "../components/ProductIcon";
+import SiteNav from "../components/SiteNav";
 import { products, productHref } from "../lib/products";
 import s from "../styles/Home.module.css";
 
@@ -23,10 +24,7 @@ const systems = [
   { title: "Robotics", text: "Next-generation robotics work in development. No robotics product is for sale today." },
 ];
 
-const links = [["Products", "#products"], ["HLC", "/hlc"], ["Dispatch", "/cipher-dispatch"], ["Systems", "#systems"], ["Privacy", "#privacy"], ["About", "#about"]];
-
 export default function Home() {
-  const [open, setOpen] = useState(false);
   const [email, setEmail] = useState("");
 
   const submit = (e) => {
@@ -61,18 +59,7 @@ export default function Home() {
       <div className={`${s.page} ${font.className}`}>
         <div className={s.bg} aria-hidden="true"><span className={s.orbA} /><span className={s.orbB} /><span className={s.orbC} /><span className={s.orbD} /></div>
 
-        <header className={s.navWrap}>
-          <nav className={`${s.nav} ${s.glass}`} aria-label="Main">
-            <a href="#top" className={s.brand} aria-label="Cipher CTS home"><Logo size={34} /></a>
-            <div className={`${s.links} ${open ? s.linksOpen : ""}`}>
-              {links.map(([l, h]) => <a key={l} href={h} onClick={() => setOpen(false)}>{l}</a>)}
-              <a href="#early-access" className={`${s.btn} ${s.btnPrimary} ${s.navCta}`} onClick={() => setOpen(false)}>Get Early Access</a>
-            </div>
-            <button className={s.burger} aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-              <span /><span /><span />
-            </button>
-          </nav>
-        </header>
+        <SiteNav current="/" homeHref="#top" />
 
         <main id="top">
           <section className={`${s.section} ${s.hero}`}>

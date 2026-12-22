@@ -4,6 +4,7 @@ import Head from "next/head";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { spaceGrotesk } from "../lib/fonts/spaceGrotesk";
 import Logo from "../components/Logo";
+import SiteNav from "../components/SiteNav";
 import { ProductLogo } from "../components/ProductIcon";
 import Console from "../components/hlc/Console";
 import Metrics from "../components/hlc/Metrics";
@@ -22,11 +23,7 @@ const font = spaceGrotesk;
 const SITE = "https://ciphercts.com";
 const POLL_MS = 10_000;
 
-// Same links as the home page, but as absolute paths because we are not on "/".
-const links = [["Products", "/#products"], ["Dispatch", "/cipher-dispatch"], ["Systems", "/#systems"], ["Privacy", "/#privacy"], ["About", "/#about"]];
-
 export default function HlcPage() {
-  const [open, setOpen] = useState(false);
   const [health, setHealth] = useState({ state: "checking", lastChecked: null });
   const [selected, setSelected] = useState(null); // "nominal" | "stress" | "dropout" | "custom" | null
   const baseRef = useRef(null); // last preset matrix, used by the dropout test
@@ -130,19 +127,7 @@ export default function HlcPage() {
 
         <a className={h.skip} href="#demo">Skip to the live demo</a>
 
-        <header className={`${s.navWrap} ${h.navBig}`}>
-          <nav className={`${s.nav} ${s.glass}`} aria-label="Main">
-            <a href="/" className={s.brand} aria-label="Cipher CTS home"><Logo size={40} /></a>
-            <div className={`${s.links} ${open ? s.linksOpen : ""}`}>
-              {links.map(([l, href]) => <a key={l} href={href} onClick={() => setOpen(false)}>{l}</a>)}
-              <a href="/hlc" aria-current="page" className={h.navCurrent} onClick={() => setOpen(false)}>HLC</a>
-              <a href="/#early-access" className={`${s.btn} ${s.btnPrimary} ${s.navCta} ${h.navCtaSolid}`} onClick={() => setOpen(false)}>Get Early Access</a>
-            </div>
-            <button className={s.burger} aria-label="Toggle menu" aria-expanded={open} onClick={() => setOpen(!open)}>
-              <span /><span /><span />
-            </button>
-          </nav>
-        </header>
+        <SiteNav current="/hlc" logoSize={40} />
 
         <main className={`${h.hlc} hx`} id="top">
           <header className="hx-hero">

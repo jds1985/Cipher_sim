@@ -3,7 +3,7 @@
 // Props: product (from lib/products.js); optional slots: `purchase` (a pricing / Stripe card) and `download` (a download card).
 import Head from "next/head";
 import { spaceGrotesk } from "../lib/fonts/spaceGrotesk";
-import Logo from "./Logo";
+import SiteNav from "./SiteNav";
 import ProductIcon, { ProductLogo } from "./ProductIcon";
 import { CONTACT, SITE, STATUS, products, productHref } from "../lib/products";
 import p from "../styles/Product.module.css";
@@ -37,16 +37,7 @@ export default function ProductPage({ product, purchase = null, download = null,
 
       <div className={`${p.page} ${font.className}`}>
         <a className={p.skip} href="#main">Skip to the content</a>
-        <header className={p.header}>
-          <nav className={p.nav} aria-label="Main">
-            <a href="/" className={p.brand} aria-label="Cipher CTS home"><Logo size={40} /></a>
-            <ul className={p.navLinks}>
-              <li><a href="/#products">All products</a></li>
-              <li><a href="/hlc">HLC</a></li>
-              <li><a href="/cipher-dispatch">Cipher Dispatch</a></li>
-            </ul>
-          </nav>
-        </header>
+        <SiteNav current={`/${product.slug}`} logoSize={40} />
 
         <main id="main" className={p.main} tabIndex={-1}>
           <nav aria-label="Breadcrumb" className={p.crumbs}>
