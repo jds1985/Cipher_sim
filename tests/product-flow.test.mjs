@@ -161,7 +161,7 @@ test("pages: Dispatch is launching mid-January, links to the text demo, and show
 });
 
 test("retired product pages and logos are gone; old URLs redirect home", () => {
-  for (const slug of RETIRED) {
+  for (const slug of RETIRED.filter((slug) => slug !== "cipher-bot")) {
     assert.equal(existsSync(new URL(`../pages/${slug}.js`, import.meta.url)), false, slug);
   }
   const logos = readdirSync(new URL("../public/logos/", import.meta.url));
@@ -169,7 +169,9 @@ test("retired product pages and logos are gone; old URLs redirect home", () => {
     assert.ok(!/^(cipher|cipher-bot|cipher-studio|cipher-concierge)-(full|icon)/.test(name), name);
   }
   const redirects = read("next.config.js");
-  for (const path of ["/cipher", "/cipher-bot", "/cipher-studio", "/cipher-concierge"]) {
+  assert.doesNotMatch(redirects, /source: "\/cipher-bot", destination/);
+  assert.ok(redirects.includes('source: "/cipher-bot/:path+", destination: "/"'));
+  for (const path of ["/cipher", "/cipher-studio", "/cipher-concierge"]) {
     assert.match(redirects, new RegExp(`source: "${path}"[\\s\\S]*destination: "/"`));
   }
 });

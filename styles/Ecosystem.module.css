@@ -159,3 +159,16 @@
     radial-gradient(ellipse 85% 650px at 100% 75%, rgba(0,160,255,.40), transparent),
     radial-gradient(ellipse 85% 650px at 20% 100%, rgba(0,190,255,.48), transparent);
 }
+
+
+/* Homepage teasers */
+.teasers { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin: 28px 0 20px; }
+.root .teaser { min-width: 0; gap: 14px; scroll-margin-top: 80px; }
+.root .teaser h3 { font-size: 28px; line-height: 1.15; font-weight: 700; }
+.teaserTag { align-self: flex-start; }
+.teaserImage { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(180,218,235,.38); box-shadow: 0 0 22px rgba(0,180,255,.20); margin: 4px 0; }
+.root .teaser .teaserTagline { color: #8cecff; font-size: 23px; line-height: 1.3; font-weight: 600; }
+.root .teaser .teaserSummary { color: #fff; font-size: 20px; line-height: 1.5; }
+.root .teaser .teaserMore { padding-top: 8px; font-size: 20px; }
+.nowrap { white-space: nowrap; }
+@media (min-width: 861px) { .teasers { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

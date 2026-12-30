@@ -17,8 +17,7 @@ const nextConfig = {
       // Retired product pages: keep old links from breaking (permanent redirects to the home page).
       { source: "/cipher", destination: "/", permanent: true },
       { source: "/cipher/:path*", destination: "/", permanent: true },
-      { source: "/cipher-bot", destination: "/", permanent: true },
-      { source: "/cipher-bot/:path*", destination: "/", permanent: true },
+      { source: "/cipher-bot/:path+", destination: "/", permanent: true },
       { source: "/cipher-studio", destination: "/", permanent: true },
       { source: "/cipher-studio/:path*", destination: "/", permanent: true },
       { source: "/cipher-concierge", destination: "/", permanent: true },
