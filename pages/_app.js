@@ -8,7 +8,7 @@ export default function MyApp({ Component, pageProps }) {
     <>
       <Head>
         <title>Cipher CTS</title>
-        <meta name="theme-color" content="#05070b" />
+        <meta name="theme-color" content="#35383e" />
       </Head>
       <Component {...pageProps} />
     </>

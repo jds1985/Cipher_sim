@@ -79,7 +79,7 @@ export default function Home() {
                   <source srcSet="/hero-hex-core.webp" type="image/webp" />
                   <img
                     src="/hero-hex-core.jpg"
-                    alt="Cipher CTS Hex Circuit core with glowing circuit traces connecting to industrial gears and robotics hardware"
+                    alt="Cipher CTS armored C logo with glowing blue circuit traces connecting to industrial gears and robotics hardware"
                     width={1280}
                     height={720}
                   />
