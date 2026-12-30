@@ -4,6 +4,7 @@ import { spaceGrotesk } from "../lib/fonts/spaceGrotesk";
 import Logo from "../components/Logo";
 import ProductIcon from "../components/ProductIcon";
 import SiteNav from "../components/SiteNav";
+import Ecosystem from "../components/Ecosystem";
 import { products, productHref } from "../lib/products";
 import s from "../styles/Home.module.css";
 
@@ -103,6 +104,8 @@ export default function Home() {
               })}
             </div>
           </section>
+
+          <Ecosystem />
 
           <section id="systems" className={s.section}>
             <div className={s.head}><span className={s.kicker}>Systems</span><h2>Edge intelligence, dispatch, and what comes next</h2></div>

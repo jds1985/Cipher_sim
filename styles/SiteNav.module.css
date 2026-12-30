@@ -45,6 +45,10 @@
 .glyph { font-size: 20px; line-height: 1; }
 
 .panel {
+  max-height: calc(100vh - 100px);
+  max-height: calc(100dvh - 100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   width: min(340px, calc(100vw - 32px));
   padding: 14px;
   border-radius: 22px;
