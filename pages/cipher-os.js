@@ -10,10 +10,10 @@ export default function Page() {
       status="COMING SOON"
       tagline="One Intelligence. Endless Possibilities."
       image={{
-        src: "/cipher-os-concept.webp",
-        alt: "Cipher OS concept: a glowing cyan holographic sphere surrounded by floating interface panels and connected cubes",
-        width: 1280,
-        height: 720,
+        src: "/cipher-os-concept.webp?v=dashboard-c3",
+        alt: "Cipher OS concept dashboard with the armored Cipher logo, a floating modular cube, a navigation menu, Cipher Bot controls, system status, and the Intelligence Market",
+        width: 1672,
+        height: 941,
       }}
       description={[
         "Cipher OS is a next-generation intelligent operating environment designed to redefine how humans interact with artificial intelligence and technology.",
