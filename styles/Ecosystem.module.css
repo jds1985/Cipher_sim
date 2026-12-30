@@ -2,12 +2,12 @@
 .root section { scroll-margin-top: 80px; }
 .root h2, .root h3 { color: #fff; }
 .intro { padding: 30px 0; }
-.introInner { text-align: center; padding: 64px 40px; border-radius: 24px; border: 1px solid rgba(140,236,255,.55); background: radial-gradient(ellipse at top, rgba(0,164,255,.20), transparent 65%), linear-gradient(135deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.02) 38%, rgba(0,0,0,.03) 38.2%, rgba(0,0,0,.12) 100%), repeating-linear-gradient(0deg, rgba(255,255,255,.009) 0px, rgba(255,255,255,.018) 1px, transparent 1px, transparent 4px), linear-gradient(160deg, #44484f 0%, #35383e 55%, #2d3035 100%); box-shadow: 0 0 48px rgba(0,164,255,.16); }
+.introInner { text-align: center; padding: 64px 40px; border-radius: 24px; border: 1px solid rgba(140,236,255,.55); background: transparent; box-shadow: 0 0 48px rgba(0,164,255,.16); }
 .root .introTitle { max-width: 1000px; margin: 0 auto; font-size: clamp(34px, 5vw, 60px); line-height: 1.1; font-weight: 700; text-wrap: balance; }
 .root .introText { max-width: 850px; margin: 26px auto 0; font-size: 22px; color: #fff; }
 .root .introEnd { margin-top: 28px; color: #8cecff; font-size: clamp(24px, 3vw, 34px); font-weight: 700; line-height: 1.25; }
 
-.product { margin: 30px 0; padding: 48px; border-radius: 24px; border: 1px solid rgba(0,220,255,.4); background: linear-gradient(135deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.02) 38%, rgba(0,0,0,.03) 38.2%, rgba(0,0,0,.12) 100%), repeating-linear-gradient(0deg, rgba(255,255,255,.009) 0px, rgba(255,255,255,.018) 1px, transparent 1px, transparent 4px), linear-gradient(160deg, #44484f 0%, #35383e 55%, #2d3035 100%); box-shadow: 0 10px 40px rgba(0,0,0,.35), 0 0 40px rgba(0,164,255,.1); }
+.product { margin: 30px 0; padding: 48px; border-radius: 24px; border: 1px solid rgba(0,220,255,.4); background: transparent; box-shadow: 0 10px 40px rgba(0,0,0,.35), 0 0 40px rgba(0,164,255,.1); }
 .productHead { text-align: center; margin-bottom: 32px; }
 .badge { display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px; border: 1px solid #35dfff; border-radius: 999px; background: rgba(0,220,255,.08); color: #a5f0ff; font-size: 17px; font-weight: 700; letter-spacing: .06em; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: #35dfff; box-shadow: 0 0 10px #35dfff; }
@@ -64,4 +64,98 @@
   .closing { margin-top: 30px; }
   .root .closingBold { font-size: 24px; }
   .waitlist { padding: 22px 12px; margin-top: 28px; }
+}
+
+/* Smoked glass cards with neon blue light behind them. */
+
+.root .introInner,
+.root .product {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: rgba(180, 218, 235, .38);
+  border-top-color: rgba(235, 247, 255, .72);
+  border-left-color: rgba(220, 240, 250, .55);
+  box-shadow: 0 0 16px rgba(0, 196, 255, .32), 0 0 42px 2px rgba(0, 170, 255, .25), 0 0 76px 4px rgba(0, 145, 255, .14);
+}
+
+.root .introInner::before,
+.root .product::before {
+  background:
+    radial-gradient(ellipse 85% 700px at 0% 0%, rgba(0,185,255,.38), transparent),
+    radial-gradient(ellipse 85% 700px at 100% 33%, rgba(0,160,255,.32), transparent),
+    radial-gradient(ellipse 85% 700px at 0% 67%, rgba(0,185,255,.32), transparent),
+    radial-gradient(ellipse 85% 700px at 100% 100%, rgba(0,160,255,.38), transparent);
+}
+
+.root .introInner::after,
+.root .product::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.03) 30%, rgba(255,255,255,0) 58%, rgba(120,225,255,.04) 100%),
+    linear-gradient(160deg, rgba(48,52,59,.57) 0%, rgba(27,30,35,.63) 100%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.40), inset 1px 0 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(140,220,255,.18);
+}
+
+.root .features,
+.root .waitlist,
+.root .art {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: rgba(180, 218, 235, .38);
+  border-top-color: rgba(235, 247, 255, .72);
+  border-left-color: rgba(220, 240, 250, .55);
+  box-shadow: 0 0 22px rgba(0, 180, 255, .20);
+}
+
+.root .features::before,
+.root .waitlist::before,
+.root .art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 75% 55% at 12% 10%, rgba(0, 190, 255, .30) 0%, rgba(0, 165, 255, .14) 48%, transparent 100%),
+    radial-gradient(ellipse 75% 55% at 90% 88%, rgba(0, 160, 255, .30) 0%, rgba(0, 145, 255, .14) 48%, transparent 100%);
+}
+
+.root .features::after,
+.root .waitlist::after,
+.root .art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.03) 30%, rgba(255,255,255,0) 58%, rgba(120,225,255,.04) 100%),
+    linear-gradient(160deg, rgba(48,52,59,.36) 0%, rgba(28,31,36,.40) 100%);
+
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.40), inset 1px 0 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(140,220,255,.18);
+}
+
+/* Tall product panels need light distributed along their full height. */
+.root .product::before {
+  background:
+    radial-gradient(ellipse 85% 650px at 0% 0%, rgba(0,190,255,.50), transparent),
+    radial-gradient(ellipse 85% 650px at 100% 25%, rgba(0,160,255,.40), transparent),
+    radial-gradient(ellipse 85% 650px at 0% 50%, rgba(0,190,255,.42), transparent),
+    radial-gradient(ellipse 85% 650px at 100% 75%, rgba(0,160,255,.40), transparent),
+    radial-gradient(ellipse 85% 650px at 20% 100%, rgba(0,190,255,.48), transparent);
 }
